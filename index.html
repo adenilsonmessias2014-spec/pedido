@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Faça seu pedido – Bar e Restaurante do Padeiro</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&amp;display=swap">
+<style>
+:root{--bg:#f6f0e0;--card:#fffdf6;--ink:#1c1810;--mut:#6d6450;--gold:#b97f0c;--gb:#f0b429;--gi:#1c1810;--line:#e2d7ba;--ok:#2e7d32;--bad:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0d0a;--card:#1a1713;--ink:#f4ecda;--mut:#a69c86;--gold:#f0b429;--line:#352f25;--ok:#7bc67e;--bad:#f2a09a}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hero{background:#0f0d0a;color:#f4ecda;padding:22px 16px 20px;text-align:center;border-bottom:4px solid #f0b429}
+.logo{display:block;width:100%;max-width:430px;height:auto;margin:0 auto 10px;border-radius:10px}
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+h1,h2{font-family:Oswald,"Arial Narrow",Impact,sans-serif;font-weight:600;margin:0;letter-spacing:.01em}
+h2{font-size:20px;margin:0 0 8px}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.banner{border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:15px;border:1px solid var(--line);background:var(--card)}
+.banner b{color:var(--gold)}
+.dish{padding:12px 0;border-bottom:1px dashed var(--line)}
+.dish:last-child{border:0;padding-bottom:0}.dish:first-of-type{padding-top:0}
+.dish strong{font-size:18px;font-family:Oswald,Impact,sans-serif;font-weight:500}
+.dish .d{color:var(--mut);font-size:14px;margin-bottom:8px}
+.sz{display:flex;justify-content:space-between;align-items:center;padding:5px 0}
+.st{display:flex;align-items:center;gap:10px}
+.st button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.st button.plus{background:var(--gb);border-color:var(--gb);color:var(--gi)}
+.st span{min-width:20px;text-align:center;font-weight:700}
+label{display:block;font-size:14px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:16px system-ui}
+textarea{min-height:60px;resize:vertical}
+.opt{display:flex;gap:8px}.opt label{flex:1;margin:0;display:flex;gap:8px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:9px;color:var(--ink);font-size:16px;cursor:pointer}
+.opt{flex-wrap:wrap}.opt label{min-width:46%}.opt input{width:auto;margin:0}
+.btn{width:100%;padding:15px;border:0;border-radius:12px;background:var(--gb);color:var(--gi);font:600 18px system-ui;cursor:pointer;margin-top:12px}
+.btn.alt{background:transparent;border:1px solid var(--line);color:var(--ink);font-size:15px;padding:10px;margin-top:8px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.line{display:flex;justify-content:space-between;gap:8px;padding:5px 0}
+.tot{display:flex;justify-content:space-between;font-size:21px;font-weight:700;border-top:1px solid var(--line);margin-top:6px;padding-top:10px}
+.mut{color:var(--mut);font-size:14px}
+.pix{border:1px dashed var(--gold);border-radius:10px;padding:10px 12px;margin-top:10px}
+.pix b{font-size:19px;letter-spacing:.02em}
+.err{color:var(--bad);font-size:14px;min-height:20px;margin-top:8px}
+.rm{margin-top:8px}.rm summary{cursor:pointer;color:var(--gold);font-size:15px;font-weight:600;padding:6px 0}
+.rmi{padding:6px 0 2px}.ck{display:flex;align-items:center;gap:10px;margin:0;padding:8px 0;color:var(--ink);font-size:16px}.ck input{width:20px;height:20px;margin:0}
+.rmi input[type=text]{margin:6px 0}
+.aviso{border:1px solid var(--gold);background:var(--card);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.sb{padding-left:14px}.gh{margin-top:12px}
+details.card>summary{cursor:pointer;font:600 20px Oswald,Impact,sans-serif}
+#nome,#end{text-transform:uppercase}
+.hide{display:none}
+footer{text-align:center;color:var(--mut);font-size:13px;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <img class="logo" alt="Bar e Restaurante do Padeiro - Todo dia é dia de comer bem! Bairros com entrega grátis pedindo até meio dia. Pratos do Dia" src="banner.jpg">
+  <h1 class="sr">Bar e Restaurante do Padeiro</h1>
+  <img id="titulo" alt="Pratos do dia" src="dia0.jpg" style="display:block;width:100%;max-width:300px;height:auto;margin:-6px auto 0">
+</div>
+<div class="wrap">
+  <div class="banner" id="banner"></div>
+
+  <div class="card">
+    <h2>1. Escolha seus pratos</h2>
+    <div id="pratos"></div>
+  </div>
+
+  <div class="card">
+    <h2>2. Bebidas</h2>
+    <div class="mut" style="margin-bottom:6px">Pedido só de bebidas e outros itens (sem marmitex): entrega apenas em Nova Primavera e Parque do Contorno, taxa de R$ 4,00.</div>
+    <div id="bebidas"></div>
+  </div>
+
+  <details class="card hide" id="outrosBox">
+    <summary>Outros itens</summary>
+    <label for="busca" style="margin-top:8px">Procure um item (ex.: cerveja skol)</label>
+    <input id="busca" type="search" autocomplete="off" placeholder="Digite o nome do produto">
+    <div id="outrosSel"></div>
+    <div id="outrosRes"></div>
+  </details>
+
+  <div class="card">
+    <h2>3. Seus dados</h2>
+    <label for="nome">Seu nome</label><input id="nome" autocomplete="name"><div class="mut" style="margin-top:6px">Seu nome e endereço ficam salvos só neste aparelho, para agilizar o próximo pedido.</div>
+    <label>Como você quer receber?</label>
+    <div class="opt">
+      <label><input type="radio" name="tipo" value="entrega" checked=""> Entrega</label>
+      <label><input type="radio" name="tipo" value="retirada"> Retirar aqui</label>
+    </div>
+    <div id="boxEnt">
+      <label for="bairro">Bairro</label><select id="bairro"></select>
+      <label for="end">Rua, número e complemento</label><input id="end" autocomplete="off" placeholder="Comece a digitar o nome da rua"><div id="sugRua"></div><div class="mut" style="margin-top:4px">Se a sua rua não aparecer, pode escrever normalmente.</div>
+    </div>
+    <label for="obs">Observações (opcional)</label><textarea id="obs" placeholder="Ex.: entregar após 12hs"></textarea>
+  </div>
+
+  <div class="card">
+    <h2>4. Pagamento</h2>
+    <div class="opt">
+      <label><input type="radio" name="pay" value="Pix" checked=""> Pix</label>
+      <label><input type="radio" name="pay" value="Dinheiro"> Dinheiro</label>
+      <label><input type="radio" name="pay" value="Cartão de crédito"> Cartão de crédito</label>
+      <label><input type="radio" name="pay" value="Cartão de débito"> Cartão de débito</label>
+    </div>
+    <div id="boxPix" class="pix">
+      <div class="mut">Chave Pix (celular)</div>
+      <b id="pixTxt">(24) 99956-9576</b>
+      <button class="btn alt" id="copyPix" type="button">Copiar chave Pix</button>
+      <div class="mut" style="margin-top:8px">Depois de pagar, envie o comprovante na conversa do WhatsApp.</div>
+    </div>
+    <div id="boxTroco" class="hide"><label for="troco">Precisa de troco? Vai pagar com quanto?</label><input id="troco" type="number" min="0" inputmode="decimal" placeholder="Ex.: 50 (deixe em branco se não precisar)"><div class="mut" id="trocoInfo" style="margin-top:6px"></div></div>
+    <div id="boxCartao" class="mut hide" style="margin-top:10px">Pagamento no cartão: acréscimo de R$ 1,00 no total do pedido. Cigarros: mais R$ 1,00 por unidade no cartão.</div>
+  </div>
+
+  <div class="card">
+    <h2>5. Seu pedido</h2>
+    <div id="resumo" class="mut">Nenhum prato escolhido ainda.</div>
+    <div class="tot"><span>Total</span><span id="total">R$ 0,00</span></div>
+    <div class="mut" id="entNote" style="margin-top:6px"></div>
+    <div class="aviso hide" id="avisoTaxa"></div>
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn" id="send" type="button">Enviar pedido pelo WhatsApp</button>
+    <div id="fallback" class="hide" style="text-align:center;margin-top:10px"><a id="fbLink" target="_blank" rel="noopener" style="color:var(--gold)">O WhatsApp não abriu? Toque aqui.</a></div>
+  </div>
+  <footer>Rua Santana, nº 21 – Bairro Nova Primavera<br>Pagamento: dinheiro, Pix ou cartão (cartão: + R$ 1,00)</footer>
+</div>
+<script src="dados.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
