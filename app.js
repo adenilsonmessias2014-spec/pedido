@@ -1,11 +1,12 @@
 /* ===== Edite aqui: número, Pix e cardápio (cardápio fica em dados.js) ===== */
 const WA="5524992196009";
 const PIX="24999569576";
-const BAIRROS=[["Nova Primavera",0],["Parque do Contorno",0],["Caieiras",5],["Cailândia",5],["Brasilândia",5],["Santo Agostinho",6],["Dom Bosco",7,1],["São Luiz",7,1],["Três Poços",7,1],["Vila Americana",7,1],["Água Limpa",7,1],["Jardim Mariana",7,1]];
+const BAIRROS=[["Nova Primavera",0],["Parque do Contorno",0],["Caieiras",5],["Cailândia",5],["Brasilândia",5],["Santo Agostinho",6],["Volta Grande",6],["Volta Grande II",6],["Volta Grande III",6],["Volta Grande IV",6],["Ilha Parque",6],["Parque das Ilhas",6],["Dom Bosco",7,1],["São Luiz",7,1],["Três Poços",7,1],["Vila Americana",7,1],["Água Limpa",7,1],["Jardim Mariana",7,1]];
 const TAXA_CARTAO=1;
 const TAXA_SO_BEB=4,BAIRROS_SO_BEB=["Nova Primavera","Parque do Contorno"];
 const TAXA_CARTAO_CIG=1;
 const DIAS=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+const FOTOS={"Frango com quiabo":"frango-quiabo.jpg","Feijoada completa":"feijoada.jpg","Frango assado":"frango-assado.jpg","Costelinha de porco":"costelinha.jpg","Estrogonofe de frango":"estrogonofe.jpg","Bife acebolado":"bife-acebolado.jpg","Bife de pernil":"bife-pernil.jpg","Carne de boi cozida":"carne-cozida.jpg","Copa-Lombo assado":"lombo-assado.jpg","Filé de frango empanado":"file-empanado.jpg","Carré":"carre.jpg"};
 const D=DATA.pratos;
 const cmpN=(a,b)=>String(a[0]).localeCompare(String(b[0]),"pt",{sensitivity:"base"});
 DATA.outros.sort(cmpN);
@@ -22,7 +23,7 @@ const q=dishes.map(()=>({Mini:0,Normal:0}));
 const val=n=>document.querySelector('input[name="'+n+'"]:checked').value;
 
 $("#titulo").src="dia"+day+".jpg";$("#titulo").alt="Pratos do dia – "+DIAS[day];
-$("#bairro").innerHTML=BAIRROS.map(b=>`<option value="${b[0]}">${b[0].toUpperCase()}</option>`).join("");$("#bairro").addEventListener("change",()=>calc());
+$("#bairro").innerHTML=[...BAIRROS].sort((a,b)=>a[0].localeCompare(b[0],"pt")).map(b=>`<option value="${b[0]}">${b[0].toUpperCase()}</option>`).join("");$("#bairro").value="Nova Primavera";$("#bairro").addEventListener("change",()=>calc());
 const setBanner=()=>{const b=$("#banner");b.innerHTML="Peça até as 12h e a <b>entrega é grátis</b> em NOVA PRIMAVERA, SANTO AGOSTINHO, CAIEIRAS, CAILÂNDIA, BRASILÂNDIA e PARQUE DO CONTORNO. Aproveite para economizar! 💰";b.classList.toggle("hide",late())};
 setBanner();
 
@@ -65,7 +66,7 @@ function renderBeb(){
     else{g="";h+=row(i,a,0,b[1])}});
   $("#bebidas").innerHTML=h;$("#outrosBox").classList.toggle("hide",!OUTROS.length);renderOutros()}
 function renderDishes(){
-  $("#pratos").innerHTML=dishes.map((x,i)=>`<div class="dish"><strong>${esc(x[0])}</strong><div class="d">${esc(descTxt(x))}</div>`+(x[4]?`<div class="mut" style="margin:4px 0"><b>Esgotado hoje</b></div>`:["Mini","Normal"].map((s,k)=>`<div class="sz"><span>${s} · ${brl(x[2+k])}</span><span class="st">
+  $("#pratos").innerHTML=dishes.map((x,i)=>`<div class="dish"><div style="display:flex;gap:10px;align-items:flex-start"><div style="flex:1;min-width:0"><strong>${esc(x[0])}</strong><div class="d">${esc(descTxt(x))}</div></div>${FOTOS[x[0]]?`<img src="${FOTOS[x[0]]}" alt="${esc(x[0])}" style="width:96px;height:96px;object-fit:cover;border-radius:10px;flex:none">`:""}</div>`+(x[4]?`<div class="mut" style="margin:4px 0"><b>Esgotado hoje</b></div>`:["Mini","Normal"].map((s,k)=>`<div class="sz"><span>${s} · ${brl(x[2+k])}</span><span class="st">
     <button type="button" data-i="${i}" data-s="${s}" data-d="-1" aria-label="Diminuir ${s} de ${esc(x[0])}">−</button>
     <span id="q${i}${s}">${q[i][s]}</span>
     <button type="button" class="plus" data-i="${i}" data-s="${s}" data-d="1" aria-label="Aumentar ${s} de ${esc(x[0])}">+</button></span></div>`).join("")+["Mini","Normal"].map(s=>`<div id="u${i}${s}"></div>`).join(""))+`</div>`).join("")}
@@ -88,7 +89,7 @@ function calc(){
   $("#boxTroco").classList.toggle("hide",val("pay")!=="Dinheiro");
   $("#boxCartao").classList.toggle("hide",!val("pay").startsWith("Cartão"));
   $("#resumo").innerHTML=(L.length||bebs().length)?L.map(i=>`<div class="line"><span>${i.q}x ${esc(i.n)} (${i.s})${rmInfo(i.d,i.s)}</span><span>${brl(i.p*i.q)}</span></div>`).join("")+bebs().map(b=>`<div class="line"><span>${b.q}x ${esc(b.n)}</span><span>${brl(b.p*b.q)}</span></div>`).join(""):"Nenhum item escolhido ainda.";
-  $("#total").textContent=brl(total());
+  $("#total").textContent=brl(total());pixUpd();
   const ef=entFee(),cf=cardFee(),bn=esc($("#bairro").value.toUpperCase()),pg=parseFloat($("#troco").value)||0;
   let n=ent&&soBeb()?(okSB()?`Taxa de entrega (só bebidas e outros itens): ${brl(ef)}`:`Só entregamos bebidas e outros itens em Nova Primavera e Parque do Contorno. Para ${bn}, inclua um marmitex ou escolha Retirar aqui.`):ent?(ef?`Taxa de entrega (${bn}): ${brl(ef)}`:(late()?`Sem taxa de entrega em ${bn}.`:"Entrega grátis (pedido até as 12h).")):"Retirada no local, sem taxa.";
   if(cf)n+=`<br>Acréscimo do cartão: ${brl(cf)}`;
@@ -143,6 +144,15 @@ document.addEventListener("click",e=>{
 document.querySelectorAll('input[name="tipo"],input[name="pay"]').forEach(r=>r.addEventListener("change",calc));
 document.addEventListener("click",e=>{const b=e.target.closest("button[data-b]");if(!b)return;const i=+b.dataset.b;qb[i]=Math.max(0,Math.min(30,qb[i]+(+b.dataset.d)));$("#b"+i).textContent=qb[i];if(BEB[i][2])renderOutros();calc()});
 $("#send").onclick=send;$("#copyPix").onclick=copyPix;
+function crc16(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,"0")}
+const tl=(id,v)=>id+String(v.length).padStart(2,"0")+v;
+function pixCode(v){const k="+55"+PIX;const p=tl("00","01")+tl("01","11")+tl("26",tl("00","br.gov.bcb.pix")+tl("01",k))+tl("52","0000")+tl("53","986")+(v>0?tl("54",v.toFixed(2)):"")+tl("58","BR")+tl("59","BAR REST DO PADEIRO")+tl("60","VOLTA REDONDA")+tl("62",tl("05","***"))+"6304";return p+crc16(p)}
+function pixUpd(){const t=total();$("#pixV").textContent=t>0?"Valor do Pix: "+brl(t)+". No app do banco, escolha Pix > Pix Copia e Cola e cole: o valor já vem preenchido.":"Escolha os pratos para gerar o Pix com o valor do pedido."}
+async function copyPixV(){const b=$("#copyPixV"),t=total();if(!(t>0)){pixUpd();return}const c=pixCode(t);
+  try{await navigator.clipboard.writeText(c)}catch(e){const a=document.createElement("textarea");a.value=c;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(x){}a.remove()}
+  b.textContent="Copiado ✓ Cole no app do banco";setTimeout(()=>{b.textContent="Copiar Pix com o valor do pedido"},3000)}
+$("#copyPixV").onclick=copyPixV;
+
 try{const c=JSON.parse(localStorage.getItem("padeiro_cliente")||"null");if(c){$("#nome").value=c.nome||"";$("#end").value=c.end||"";if(c.bairro)$("#bairro").value=c.bairro;if(c.tipo){const r=document.querySelector('input[name="tipo"][value="'+c.tipo+'"]');if(r)r.checked=true}}}catch(e){}
 $("#nome").addEventListener("input",e=>{const t=e.target,a=t.selectionStart,b=t.selectionEnd,u=t.value.toUpperCase();if(u!==t.value){t.value=u;try{t.setSelectionRange(a,b)}catch(x){}}});$("#nome").value=$("#nome").value.toUpperCase();
 DATA.ruas=DATA.ruas||[];DATA.ruas.sort(cmpN);
